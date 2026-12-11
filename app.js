@@ -154,12 +154,20 @@ function openVote(k) {
   if (k === "mvp") return H.mvp.phase === "vote";
   return false;
 }
+function privFor(id) {
+  const o = { v: VER };
+  if (H.imp.round && H.imp.ids && H.imp.ids.includes(id)) o.imp = { round: H.imp.round, isImp: id === H.imp.impId, word: id === H.imp.impId ? null : H.imp.word };
+  if (H.privPen && H.privPen[id]) o.pen = H.privPen[id];
+  return o;
+}
 function sendPriv(id) {
+  if (L.me && id === L.me.id) { hostSelfPriv(); return }
   const o = { v: VER };
   if (H.imp.round && H.imp.ids && H.imp.ids.includes(id)) o.imp = { round: H.imp.round, isImp: id === H.imp.impId, word: id === H.imp.impId ? null : H.imp.word };
   if (H.privPen && H.privPen[id]) o.pen = H.privPen[id];
   pub("p/" + id, o, true);
 }
+function hostSelfPriv() { const o = privFor(L.me.id); if (o.pen && o.pen.at !== L.penSeen) { L.penSeen = o.pen.at; save(); setTimeout(() => showPen(o.pen.txt, true), 50) } }
 /* timer (host owns it) */
 let hTick = null;
 function tLeft(t) { return t.run ? Math.max(0, t.left - (Date.now() - t.at) / 1000) : t.left }
@@ -241,7 +249,7 @@ const HA = {
   mvpReveal() { const t = tally("mvp"); const top = Object.entries(t).sort((a, b) => b[1] - a[1]); const win = top.length ? top.filter(x => x[1] === top[0][1]).map(x => x[0]) : []; H.mvp.win = win; H.mvp.phase = "reveal"; win.forEach(id => { const p = P_(id); if (p) p.score += 5 }); pushAll(); render() },
   mvpReopen() { H.mvp = { phase: "vote" }; H.votes.mvp = {}; pushAll(); render() },
   sc(id, d) { const p = P_(id); if (!p) return; p.score += d; pushAll(); render(); if (d > 0) toast(`+${d} ${p.name}`) },
-  pen(id) { const p = P_(id); if (!p) return; const txt = pick(PEN[p.level]); H.pen = { id, name: p.name, txt, at: Date.now() }; H.privPen = H.privPen || {}; H.privPen[id] = { txt, at: H.pen.at }; sendPriv(id); pushAll(); render(); toast("😈 Sent to " + p.name) },
+  pen(id) { const p = P_(id); if (!p) return; H.penUsed = H.penUsed || []; let pool = PEN[p.level].filter(x => !H.penUsed.includes(x)); if (!pool.length) { H.penUsed = H.penUsed.filter(x => !PEN[p.level].includes(x)); pool = PEN[p.level] } const txt = pick(pool); H.penUsed.push(txt); H.pen = { id, name: p.name, txt, at: Date.now() }; H.privPen = H.privPen || {}; H.privPen[id] = { txt, at: H.pen.at }; sendPriv(id); pushAll(); render(); toast("😈 Sent to " + p.name) },
   penClear() { H.pen = null; pushAll(); render() },
   lv(id) { const p = P_(id); const o = ["b", "i", "a"]; p.level = o[(o.indexOf(p.level) + 1) % 3]; pushAll(); render() },
   team(id) { const p = P_(id); if (!H.teams) return; p.team = (p.team % H.teams) + 1; pushAll(); render() },
@@ -251,14 +259,15 @@ const HA = {
   annClear() { H.ann = ""; pushAll(); render() },
   resetScores() { sure("Reset all scores?", () => { H.players.forEach(p => p.score = 0); pushAll(); render() }, "Reset") },
   end() { sure("End session? Every phone is disconnected and the room is wiped.", () => { pub("s", "", true); (H.players || []).forEach(p => pub("p/" + p.id, "", true)); setTimeout(() => { L = {}; save(); location.href = location.pathname }, 600) }, "End session") },
+  addManual() { ask("Player name", v => { if (!v || !v.trim()) return; H.players.push({ id: "m_" + uid(), name: v.trim().slice(0, 18), level: "b", score: 0, team: 0 }); pushAll(); render() }, "Name") },
   tab(k) { H.tab = k; save(); render(); window.scrollTo(0, 0) }
 };
 window.HA = HA; window.hT = hT;
 
 function hostApp() {
   const tab = H.tab || "run";
-  const body = { run: hRun, players: hPlayers, tools: hTools }[tab]();
-  return `${topBar(`<button class="chip" onclick="HA.tab('tools')">🔑 ${esc(L.room)}</button>`)}<div class="wrap">${body}</div>${nav([["run", "🎬", "Run"], ["players", "🏆", "Players · " + H.players.length], ["tools", "🧰", "Tools"]], tab, "HA.tab")}`;
+  const body = { run: hRun, me: hMe, players: hPlayers, tools: hTools }[tab]();
+  return `${topBar(`<button class="chip" onclick="HA.tab('tools')">🔑 ${esc(L.room)}</button>`)}<div class="wrap">${body}</div><button class="penfab" onclick="penSheet()" aria-label="Penalty">😈</button>${nav([["run", "🎬", "Run"], ["me", "🎮", "I play"], ["players", "🏆", "Players · " + H.players.length], ["tools", "🧰", "Tools"]], tab, "HA.tab")}`;
 }
 function hRun() {
   const i = AGI(H.act), a = AG[i];
@@ -272,6 +281,20 @@ ${hostCtl(a.id)}
 <div class="row"><button class="btn alt" onclick="HA.go(${i - 1})" ${i === 0 ? "disabled style='opacity:.4'" : ""}>← Back</button><button class="btn" onclick="HA.go(${i + 1})" ${i === AG.length - 1 ? "disabled style='opacity:.4'" : ""}>Next →</button></div>`;
 }
 function timerPresets(id) { return { join: [180, 300], bingo: [480, 600], imp: [60, 90, 120], lie: [60, 120], brk: [300, 600], island: [300, 420, 600], jam: [30, 45, 60], mlt: [20, 30], end: [60] }[id] }
+function hMe() {
+  if (!L.me) return `<div class="card hero"><div class="kicker" style="color:#fff">Host + player</div><h2>Play too 🎮</h2><p style="margin:6px 0 0;opacity:.92">Join the games from this same phone: you get your bingo card, your impostor word, and you can vote.</p></div>
+<div class="card"><label class="f" style="margin-top:0">Your name</label><input class="in" id="hmName" maxlength="18" placeholder="Your name"><label class="f">Your level</label><div class="seg" id="hmLv">${["b", "i", "a"].map(l => `<button class="${l === "a" ? "on" : ""}" data-l="${l}" onclick="segPick(this)">${LV[l]}</button>`).join("")}</div><div style="height:16px"></div><button class="btn" onclick="hostJoin()">Add me as a player</button></div>`;
+  P.pub = hostPublic(); P.priv = privFor(L.me.id);
+  const g = P.pub, me = g.players.find(p => p.id === L.me.id);
+  if (!me) return `<div class="card center"><p>You were removed from the players.</p><button class="btn" onclick="L.me=null;save();render()">Join again</button></div>`;
+  const head = `<div class="row" style="gap:10px;margin-bottom:6px"><div style="flex:1;min-width:0"><div style="font-weight:800;font-size:21px;font-family:var(--fd)">${esc(me.name)} <span class="small muted">(you)</span></div><div class="small muted">${lvTag(me.level)} ${me.team ? `<span class="chip" style="padding:2px 10px">Team ${me.team}</span>` : ""}</div></div><div class="scorebig">${me.score}<small>pts</small></div></div>`;
+  L.me.level = me.level;
+  return head + `<p class="small muted" style="margin:0 0 6px">🙈 Don't open Peek answer while you play!</p>` + pNow(g, me);
+}
+window.hostJoin = () => { const name = $("hmName").value.trim(); if (!name) return toast("Write your name"); const level = $("hmLv").querySelector(".on").dataset.l;
+  L.me = { id: "host_" + uid(), name, level }; L.bingo = {}; L.votes = {}; L.island = []; L.lie = null;
+  H.players.push({ id: L.me.id, name, level, score: 0, team: 0 }); pushAll(); render(); toast("You're in! 🎮") };
+window.penSheet = () => { mCb = null; $("sheet").innerHTML = `<h3 style="font-size:26px;margin-bottom:4px">😈 Who spoke Spanish?</h3><p class="muted" style="margin:0 0 10px">A random penalty for their level pops up on every phone.</p><div class="pgrid" style="max-height:55vh;overflow:auto">${H.players.map(p => `<button class="pbtn" onclick="mClose();HA.pen('${p.id}')">${esc(p.name)}<br>${lvTag(p.level)}</button>`).join("") || '<p class="muted">No players yet.</p>'}</div><div style="height:12px"></div><button class="btn alt" onclick="mClose()">Cancel</button>`; $("modal").classList.add("on") };
 function playerPicker(fn, sel, filt) {
   const ps = H.players.filter(filt || (() => true));
   if (!ps.length) return `<p class="muted">No players yet.</p>`;
@@ -348,7 +371,7 @@ function hPlayers() {
 <div class="card">${H.players.map(p => `<div class="pl"><div class="nm"><button style="font-weight:700;font-size:18px;text-align:left;padding:0" onclick="HA.rename('${p.id}')">${esc(p.name)}</button><div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap"><button class="lv ${p.level} lvbtn" onclick="HA.lv('${p.id}')">${LV[p.level]}</button>${H.teams ? `<button class="chip" style="padding:3px 10px" onclick="HA.team('${p.id}')">Team ${p.team || "–"}</button>` : ""}<button class="chip" style="padding:3px 10px" onclick="HA.kick('${p.id}')">✕</button></div></div>
 <button class="rb" style="background:rgba(255,107,87,.2)" onclick="HA.pen('${p.id}')">😈</button><button class="rb" onclick="HA.sc('${p.id}',-1)">−</button><div class="sc">${p.score}</div><button class="rb p" onclick="HA.sc('${p.id}',1)">+</button></div>`).join("") || `<p class="muted">Nobody has joined yet. Share the QR from Run → Welcome.</p>`}</div>
 ${H.pen ? `<div class="annb" style="background:rgba(255,107,87,.18)">😈 ${esc(H.pen.name)}: ${esc(H.pen.txt)} <button class="chip" onclick="HA.penClear()">Hide</button></div>` : ""}
-${rankHtml(H.players)}<button class="btn alt" onclick="HA.resetScores()">Reset scores</button>`;
+<button class="btn sky" onclick="HA.addManual()">➕ Add player without phone</button><div style="height:10px"></div>${rankHtml(H.players)}<button class="btn alt" onclick="HA.resetScores()">Reset scores</button>`;
 }
 function hTools() {
   const url = joinUrl();
@@ -366,11 +389,12 @@ function qrSvg(text) { try { const q = qrcode(0, "M"); q.addData(text); q.make()
 const P = { pub: null, priv: null, lastPen: 0, tab: "now" };
 function sendJoin() { pub("up", { t: "join", id: L.me.id, name: L.me.name, level: L.me.level }) }
 setInterval(() => { if (L.role === "player" && online && L.me && (!P.pub || !P.pub.players.some(p => p.id === L.me.id))) sendJoin() }, 5000);
-const up = o => pub("up", Object.assign({ id: L.me.id }, o));
+const up = o => { const m = Object.assign({ id: L.me.id }, o); if (L.role === "host") hostIn(m); else pub("up", m) };
 function playerPub(m) {
   const prevAct = P.pub && P.pub.act; const prevAnn = P.pub && P.pub.ann;
   P.pub = m;
   if (m.ann && m.ann !== prevAnn) buzz([50, 40, 50]);
+  if (m.pen && m.pen.id !== L.me.id && m.pen.at !== L.penOther && Date.now() - m.pen.at < 60000) { L.penOther = m.pen.at; save(); setTimeout(() => showPen(m.pen.txt, false, m.pen.name), 30) }
   if (prevAct && prevAct !== m.act) { buzz(60); P.tab = "now"; window.scrollTo(0, 0) }
   const me = m.players.find(p => p.id === L.me.id); if (me && me.level !== L.me.level) { L.me.level = me.level; save() }
   if (!document.activeElement || !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) render(); else P.pending = true;
@@ -382,7 +406,7 @@ function playerPriv(m) {
   if (m.pen && m.pen.at !== L.penSeen) { L.penSeen = m.pen.at; save(); showPen(m.pen.txt) }
   render();
 }
-function showPen(txt) { beep(2); buzz([200, 100, 200]); mCb = null; $("sheet").innerHTML = `<div class="center"><div style="font-size:64px">😈</div><div class="kicker">You spoke Spanish!</div><div class="prompt pink" style="min-height:120px;font-size:clamp(24px,7vw,32px);text-align:left">${esc(txt)}</div><div style="height:14px"></div><button class="btn" onclick="mClose()">OK, I'll do it 😅</button></div>`; $("modal").classList.add("on") }
+function showPen(txt, mine, who) { if (mine === undefined) mine = true; beep(mine ? 2 : 1); buzz(mine ? [200, 100, 200] : 60); mCb = null; $("sheet").innerHTML = `<div class="center"><div style="font-size:64px">😈</div><div class="kicker">${mine ? "You spoke Spanish!" : esc(who) + " spoke Spanish!"}</div><div class="prompt pink" style="min-height:120px;font-size:clamp(24px,7vw,32px);text-align:left">${esc(txt)}</div><div style="height:14px"></div><button class="btn" onclick="mClose()">${mine ? "OK, I'll do it 😅" : "😂 Watch them do it"}</button></div>`; $("modal").classList.add("on") }
 document.addEventListener("focusout", () => setTimeout(() => { if (P.pending && !(document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName))) { P.pending = false; render() } }, 50));
 window.PT = k => { P.tab = k; render(); window.scrollTo(0, 0) };
 function playerApp() {
