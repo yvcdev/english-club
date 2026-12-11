@@ -37,11 +37,11 @@ function sure(title, cb, yes) { mCb = cb; $("sheet").innerHTML = `<h3 style="fon
 const AG = [
  { id: "join", n: "Welcome & Join", at: "0:00", min: 5, t: 300,
    say: "Welcome back! Scan the QR or open the link, write your name and choose your level. Remember: English only!",
-   steps: ["Show the QR code. Everyone joins; you see them appear live.", "Fix names or levels in Players if needed.", "Tap Make teams: it mixes levels automatically for later.", "Golden rule: Spanish = a random penalty sent straight to their phone 😈"],
+   steps: ["Show the QR code. Everyone joins from their seat; you see them appear live.", "Fix names or levels in Players if needed.", "Tap Make teams: it mixes levels automatically for later.", "Golden rule: Spanish = a random penalty sent straight to their phone 😈"],
    pts: "Everyone starts at 0" },
  { id: "bingo", n: "Human Bingo", at: "0:05", min: 15, t: 600,
-   say: "Look at your phone! Walk around and ask questions. When someone says YES, write their name. First line wins!",
-   steps: ["Every phone shows a different card for its level.", "Bingo claims pop up here. Tap +3 / +5 to award.", "At the end, ask 2–3 people: Tell us something surprising you learned."],
+   say: "Look at your phone! Ask people at the table your questions, one at a time. When someone says YES, write their name. First line wins!",
+   steps: ["Every phone shows a different card for its level.", "Stay seated. Go around the table: each person asks ONE question to anyone, then the next person asks. Everybody listens, so answers count for everyone!", "Bingo claims pop up here. Tap +3 / +5 to award.", "At the end, ask 2–3 people: Tell us something surprising you learned."],
    pts: "First line +3 · Full card +5" },
  { id: "imp", n: "Impostor", at: "0:20", min: 22, t: 0,
    say: "Everybody gets a secret place on the phone… except one person: the impostor! Ask questions and find the impostor!",
@@ -56,8 +56,8 @@ const AG = [
    steps: ["Start the 10-minute timer: it shows on every phone.", "+1 to anyone who orders in English (Players tab)."],
    pts: "Order in English +1" },
  { id: "island", n: "Desert Island", at: "1:07", min: 22, t: 300,
-   say: "Your plane crashed on a desert island! Your team can save only 5 things. Discuss, choose, and defend your plan!",
-   steps: ["Make teams if you haven't. Each phone shows its team and teammates.", "5 minutes: teams rank their top 5 on one phone.", "Each team presents; every person explains one item.", "Start vote (nobody can vote for their own team) → Reveal. Winners get +3 each."],
+   say: "Your plane crashed on a desert island! Your team can save only 5 things. Talk with your team from your seat, choose, and defend your plan!",
+   steps: ["Make teams if you haven't. Each phone shows its team and teammates. Tip: in Players, tap a Team chip to put neighbours together so nobody has to move.", "5 minutes: teams talk from their seats (lean in!) and everyone ranks the top 5 on their own phone.", "Each team presents; every person explains one item.", "Start vote (nobody can vote for their own team) → Reveal. Winners get +3 each."],
    pts: "Presenting +2 each · Best plan +3 each" },
  { id: "jam", n: "Just a Minute", at: "1:29", min: 16, t: 0,
    say: "You get a topic on the screen. Talk without stopping! If you stop for 3 seconds, anybody can press CHALLENGE and steal the topic!",
@@ -422,7 +422,7 @@ const LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8],
 const hasLine = st => LINES.some(l => l.every(i => st[i]));
 function pBingo(g) {
   const cells = myBingo(), st = (L.bingo = L.bingo || {}), n = cells.filter((c, i) => st[i]).length;
-  return actHead("bingo", "Ask the question. If they say YES, tap the box and write their name. Don't show your screen!") + timerBox() + `
+  return actHead("bingo", "Stay in your seat. When it's your turn, ask anyone at the table one question. If they say YES, tap the box and write their name. Listen to the others too!") + timerBox() + `
 <div class="row" style="margin:6px 0 12px"><div class="chip">✅ ${n} / 9</div><div class="chip" style="flex:none">${n === 9 ? "🏆 FULL!" : hasLine(st) ? "🎉 BINGO!" : "3 in a line"}</div></div>
 <div class="bingo">${cells.map((c, i) => `<button class="bc ${st[i] ? "on" : ""}" onclick="bTap(${i})"><em>${c[0]}</em><span>${esc(c[1])}</span><small>${st[i] ? esc(st[i]) : (L.me.level === "b" ? "“" + esc(c[2]) + "”" : "")}</small></button>`).join("")}</div>
 ${L.me.level !== "b" ? `<div class="card"><div class="kicker">Questions you can ask</div>${cells.map(c => `<div class="phr">${c[0]} ${esc(c[2])}</div>`).join("")}</div>` : ""}`;
