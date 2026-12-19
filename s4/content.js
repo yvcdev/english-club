@@ -112,3 +112,16 @@ const PHR = {
   i: [["In my opinion…", "Opinion"], ["That's a good point, but…", "Polite disagreement"], ["What I mean is…", "To explain again"], ["It's on the tip of my tongue!", "You forgot the word"], ["Have you ever…?", "Great question starter"], ["No way! / Seriously?", "Reactions"]],
   a: [["To be honest, I'm not convinced…", "Strong disagreement"], ["That being said…", "Change direction"], ["Let me play devil's advocate.", "Argue the other side"], ["I couldn't agree more.", "Strong agreement"], ["It depends on how you look at it.", "Nuance"], ["Fair enough.", "Accept a point"]]
 };
+
+/* 🎵 Name That Tune: the host plays the song (YouTube/Spotify on the speaker), phones pick the title */
+const TUNES = {
+  x: [["All I Want for Christmas Is You", "Mariah Carey"], ["Last Christmas", "Wham!"], ["Jingle Bell Rock", "Bobby Helms"], ["Rockin' Around the Christmas Tree", "Brenda Lee"], ["Feliz Navidad", "José Feliciano"], ["Santa Tell Me", "Ariana Grande"], ["It's Beginning to Look a Lot Like Christmas", "Michael Bublé"], ["Let It Snow! Let It Snow! Let It Snow!", "Dean Martin"], ["Underneath the Tree", "Kelly Clarkson"], ["Mistletoe", "Justin Bieber"], ["A Holly Jolly Christmas", "Burl Ives"], ["Wonderful Christmastime", "Paul McCartney"]],
+  p: [["Shape of You", "Ed Sheeran"], ["Blinding Lights", "The Weeknd"], ["Happy", "Pharrell Williams"], ["Uptown Funk", "Mark Ronson ft. Bruno Mars"], ["Bad Guy", "Billie Eilish"], ["Flowers", "Miley Cyrus"], ["Dance Monkey", "Tones and I"], ["Someone Like You", "Adele"], ["Shake It Off", "Taylor Swift"], ["Levitating", "Dua Lipa"], ["As It Was", "Harry Styles"], ["Billie Jean", "Michael Jackson"]]
+};
+const TUNE_PACK = { x: "🎄 Christmas", p: "🎧 Pop hits" };
+const TUNE_DELAY = 10; // seconds of music before the options appear
+const TUNE_SPOT = {
+  b: ["Say 3 English words you heard in the song.", "Do you like this song? Say: I like it because… / I don't like it because…", "Is this song happy or sad? Why?", "Where do you listen to music like this? (car, shower, party…)", "Who do you want to dance this song with? 💃"],
+  i: ["What do you think the song is about?", "Describe the singer's voice with 3 adjectives.", "Where were you the first time you heard this song?", "Would you play this song at a party? Why or why not?", "What English words did you understand? Tell us 5."],
+  a: ["Tell us the story of the song in your own words.", "Is this song overrated or underrated? Defend your answer.", "What memory does this song bring back?", "If this song were a movie scene, what would happen in it?", "Why do you think this song became so popular?"]
+};

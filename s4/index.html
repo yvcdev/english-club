@@ -43,6 +43,8 @@ h1,h2,h3{font-family:var(--fd);margin:0;line-height:1.05;letter-spacing:-.02em}
 .muted{color:var(--mute)}.small{font-size:14px}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;padding:14px 18px;border-radius:18px;font-weight:700;font-size:18px;background:var(--lime);color:#14111f;transition:transform .12s}
 .btn:active{transform:scale(.97)}
+a.btn{text-decoration:none}
+.spq{font-family:var(--fd);font-weight:800;font-size:22px;line-height:1.2}
 .btn.alt{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
 .btn.coral{background:var(--coral);color:#fff}
 .btn.sky{background:var(--sky);color:#0d1b26}
@@ -214,6 +216,19 @@ input.code{text-transform:uppercase;letter-spacing:.25em;font-weight:800;font-si
 .confetti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;opacity:.9;animation:fall 3.2s linear infinite}
 @keyframes fall{to{transform:translateY(520px) rotate(540deg)}}
 .timer.tbig .t{font-size:72px;min-width:0}
+/* name that tune */
+.eq{display:flex;gap:6px;justify-content:center;align-items:flex-end;height:54px;margin:6px 0 12px}
+.eq i{width:10px;border-radius:5px;background:var(--lime);animation:eq .9s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:.15s;background:var(--sky)}.eq i:nth-child(3){animation-delay:.3s;background:var(--pink)}.eq i:nth-child(4){animation-delay:.05s;background:var(--sun)}.eq i:nth-child(5){animation-delay:.4s;background:var(--coral)}.eq i:nth-child(6){animation-delay:.22s}.eq i:nth-child(7){animation-delay:.33s;background:var(--sky)}
+@keyframes eq{from{height:10%}to{height:100%}}
+.eq.big{height:140px;gap:14px}.eq.big i{width:26px;border-radius:13px}
+.tunewait{text-align:center;padding:26px 16px;border-radius:26px;background:linear-gradient(150deg,#3B2A8C,#7A2D8F 55%,#E0517A);margin:12px 0}
+.tuneopts{display:grid;gap:10px}
+.tuneopt{display:flex;align-items:center;gap:12px;width:100%;min-height:76px;padding:14px 16px;border-radius:20px;text-align:left;font-weight:800;font-size:19px;line-height:1.2;color:#14111f;transition:transform .1s}
+.tuneopt:active{transform:scale(.97)}
+.tuneopt b{flex:none;width:40px;height:40px;border-radius:12px;background:rgba(0,0,0,.18);display:grid;place-items:center;font-family:var(--fd);font-size:20px}
+.c0,.tc0{background:var(--coral)!important}.c1,.tc1{background:var(--sky)!important}.c2,.tc2{background:var(--sun)!important}.c3,.tc3{background:var(--lime)!important}
+.tvopts>div.tc0,.tvopts>div.tc1,.tvopts>div.tc2,.tvopts>div.tc3{color:#14111f}
 /* ---------- TV ---------- */
 .tvcol{display:flex;flex-direction:column;align-items:center;width:100%}
 .tvqr{display:flex;align-items:center;gap:10px;padding:6px 12px 6px 6px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
@@ -244,6 +259,8 @@ body.tvmode{font-size:20px}
 .tvscene{grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px}.tvscene>div{padding:22px}.tvscene b{font-size:34px}.tvscene small{font-size:18px}
 .tvjoin{display:flex;align-items:center;gap:40px}.tvjoin .qr{margin:0}
 .tvmis .phr{font-size:24px}
+.tvres .pfr{font-size:28px;padding:8px 0}.tvres .pfr>b{font-size:34px;min-width:64px}
+.tvcol .card{width:100%;margin-top:16px}.tvcol .spq{font-size:40px}.tvcol .card .kicker{font-size:18px}
 body.tvmode .podium-wrap{width:100%}
 body.tvmode .winner{font-size:120px}
 body.tvmode .pod .pn{font-size:30px}.body.tvmode .pod .pb b{font-size:40px}
@@ -256,7 +273,7 @@ body.tvmode .pod .pn{font-size:30px}.body.tvmode .pod .pb b{font-size:40px}
 <div class="modal" id="modal" onclick="if(event.target===this)mClose()"><div class="sheet" id="sheet"></div></div>
 <script src="mqtt.min.js"></script>
 <script src="qrcode.js"></script>
-<script src="content.js?v=1"></script>
-<script src="app.js?v=1"></script>
+<script src="content.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

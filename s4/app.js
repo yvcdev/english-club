@@ -55,42 +55,38 @@ const AG = [
    say: "Welcome to the Christmas session! Scan the QR, write your name and choose your level. Your phone also has a SECRET MISSION for tonight… don't show it to anybody!",
    steps: ["Put the QR on the TV (Tools → TV screen) or show your phone.", "Everyone joins; you see them appear live.", "Explain the secret missions: they run ALL NIGHT. Complete one → pick the person → they confirm on their phone → +3 automatically.", "Golden rule: Spanish = a random penalty on every phone 😈"],
    pts: "Secret missions +3 each, all night" },
- { id: "bomb", e: "💣", n: "Pass the Bomb", at: "0:05", min: 10, t: 0,
+ { id: "bomb", e: "💣", n: "Pass the Bomb", at: "0:05", min: 12, t: 0,
    say: "The bomb is on someone's phone! Say a word for the category, then pass the bomb to anybody. No repeated words! When it explodes… boom!",
    steps: ["Tap Start round. The bomb appears on a random phone with a category for their level.", "Holder says a word and taps a name to pass it. Can't pass it straight back.", "Nobody knows when it explodes (20–45 s). Repeated word or silence? The group shouts and they must say another one.", "BOOM → everyone else gets +1 automatically, and the victim gets a penalty. The victim starts the next round. Play 6–8 rounds."],
    pts: "Explosion: everyone else +1 (automatic)" },
- { id: "yn", e: "🙊", n: "The Yes / No Game", at: "0:15", min: 15, t: 0,
-   say: "Our aguinaldo ‘Sí y no’, in English! One person in the hot seat answers questions, but can't say YES or NO. Everybody else: trap them!",
-   steps: ["Tap a player (or Random) for the hot seat. Time depends on level: 30 / 45 / 60 s.", "Tap Start. Everybody fires questions fast. Trap ideas are on their phones.", "If they say yes/no, people press CAUGHT on their phone. Confirm here → catcher +2.", "If time runs out → hot seat +3 automatically. Nods and head shakes also count! 😏"],
-   pts: "Survive +3 · Catch them +2 (automatic)" },
- { id: "bl", e: "🤥", n: "Fake or Fact?", at: "0:30", min: 18, t: 0,
+ { id: "tune", e: "🎵", n: "Name That Tune", at: "0:17", min: 25, t: 0,
+   say: "Music time! A song is going to play. Listen, and when the options appear on your phone, choose the song FAST. The fastest correct answer wins more points!",
+   steps: ["Choose 🎄 Christmas or 🎧 Pop. Tap ▶ YouTube or ▶ Spotify: the song opens there. Play it on the speaker and come back here.", "Phones show 4 options after 10 seconds of music. First correct +3, second +2, everybody else correct +1.", "Results appear when everybody has answered (or after 30 s).", "🎤 Spotlight: the fastest person answers a short question about the song in English. Tap ✅ +1. Then next song!"],
+   pts: "Fastest +3 · 2nd +2 · Correct +1 · Spotlight +1 (automatic)" },
+ { id: "bl", e: "🤥", n: "Fake or Fact?", at: "0:42", min: 18, t: 0,
    say: "A crazy fact with a missing word appears. Write a FAKE answer that sounds real. Then find the real one among everybody's lies!",
    steps: ["Tap New fact. Everybody writes a fake answer (90 s). Voting starts automatically when all are in.", "Read the options out loud (or ask the authors to read).", "Everybody votes for the TRUE one. Results appear when all have voted.", "Ask the best liar: Why did you write that? 4–5 facts."],
    pts: "Find the truth +2 · Each person you fool +1 (automatic)" },
- { id: "brk", e: "☕", n: "Break & Missions", at: "0:48", min: 10, t: 600,
+ { id: "brk", e: "☕", n: "Break & Missions", at: "1:00", min: 10, t: 600,
    say: "Break time! Food, drinks… and secret missions. Talk to people and complete your mission. English only!",
    steps: ["Start the 10-minute timer: it shows on every phone.", "Remind them: missions give +3 and they're confirmed by the other person."],
    pts: "Secret missions +3 each" },
- { id: "gift", e: "🎁", n: "Worst Gift Ever", at: "0:58", min: 14, t: 0,
+ { id: "gift", e: "🎁", n: "Worst Gift Ever", at: "1:10", min: 14, t: 0,
    say: "Christmas gifts! One person opens a terrible gift on the screen and must say thank you like they LOVE it. Everybody else rates the performance!",
    steps: ["Tap Random (or a name). Everybody sees the gift at the same time.", "The timer starts: they talk until it ends (30 / 40 / 60 s by level).", "Phones switch to rating automatically: 👏 1–3.", "When everybody rated, the points go to the performer automatically."],
    pts: "Applause 👏 = 1–3 points (automatic)" },
- { id: "chat", e: "🗣️", n: "Speed Chat", at: "1:12", min: 15, t: 0,
+ { id: "chat", e: "🗣️", n: "Speed Chat", at: "1:24", min: 16, t: 0,
    say: "Find your partner on the phone and talk! Everybody also has a SECRET WORD: use it naturally in the conversation. Your partner will try to guess it!",
    steps: ["Tap New round: the app makes pairs (or a trio) and gives everybody questions + a secret word.", "2:30 to talk. You MUST use your secret word at least once.", "Time's up → phones ask: which was your partner's secret word? (3 options)", "Results appear automatically. Play 4 rounds with new partners."],
    pts: "Catch your partner's word +2 · Not caught +1 (automatic)" },
- { id: "scene", e: "🎭", n: "Christmas Improv", at: "1:27", min: 18, t: 0,
-   say: "Showtime! Two actors get characters, a place and a problem. One minute to prepare, then act! Each actor has a secret line they must say.",
-   steps: ["Tap New scene: the app picks 2 actors (mixed levels) and deals the cards.", "60 s prep, then 90 s of acting start automatically.", "The audience rates 👏 1–3 on their phones.", "Each actor gets the points automatically. Everybody acts once."],
-   pts: "Applause 👏 = 1–3 points each actor (automatic)" },
- { id: "end", e: "🏆", n: "Missions, MVP & Podium", at: "1:45", min: 10, t: 0,
+ { id: "end", e: "🏆", n: "Missions, MVP & Podium", at: "1:40", min: 12, t: 0,
    say: "Thank you everybody! First: the secret missions report. Then vote for tonight's MVP… and the winner!",
    steps: ["Read the missions report on the screen. Ask some people to tell the story.", "Everybody votes MVP on their phone (not themselves). Reveal → +3.", "Tap Show podium: the winner and the awards appear on every screen 🏆", "Ask: What new word did you learn today? Then Tools → End session."],
    pts: "MVP +3" }
 ];
 const AGI = id => AG.findIndex(a => a.id === id);
 const ACTN = id => { const a = AG[AGI(id)]; return a ? a.e + " " + a.n : id === "mis" ? "🕵️ Missions" : "➕ Bonus" };
-const SCORED = ["bomb", "yn", "bl", "gift", "chat", "scene", "end"];
+const SCORED = ["bomb", "tune", "bl", "gift", "chat", "end"];
 
 /* ---------------- MQTT ---------------- */
 let cli = null, online = false;
@@ -123,9 +119,9 @@ let H = null;
 function hostInit() {
   if (!L.h) L.h = { act: "join", players: [], timer: { run: false, left: 300, total: 300, at: 0 }, ann: "", pen: null, tab: "run", votes: {}, feed: [], log: [], pf: [],
     bomb: { round: 0, phase: "idle", used: [] }, yn: { n: 0, phase: "idle", done: [] }, bl: { n: 0, phase: "idle", subs: {}, used: [] },
-    gift: { n: 0, phase: "idle", done: [], used: [] }, chat: { round: 0, phase: "idle", used: {} }, scene: { n: 0, phase: "idle", done: [] },
+    gift: { n: 0, phase: "idle", done: [], used: [] }, chat: { round: 0, phase: "idle", used: {} }, scene: { n: 0, phase: "idle", done: [] }, tune: { n: 0, phase: "idle", used: { x: [], p: [] }, ans: {} },
     mvp: { phase: "vote" }, mis: { pend: {}, conf: {}, done: [] }, podium: 0, privPen: {}, penN: {} };
-  H = L.h;
+  H = L.h; if (!H.tune) H.tune = { n: 0, phase: "idle", used: { x: [], p: [] }, ans: {} };
 }
 const P_ = id => H.players.find(p => p.id === id);
 const phoneIds = () => H.players.filter(p => !p.id.startsWith("m_")).map(p => p.id);
@@ -151,6 +147,8 @@ function hostPublic() {
   const G = H.gift; o.gift = { n: G.n, phase: G.phase, who: G.who, gift: G.gift, votes: vc("gift" + G.n), pts: G.pts, done: G.done };
   const C = H.chat; o.chat = { round: C.round, phase: C.phase, pairs: C.pairs, votes: vc("cg" + C.round) }; if (C.phase === "reveal") o.chat.res = C.res;
   const S = H.scene; o.scene = { n: S.n, phase: S.phase, actors: S.actors, roles: S.roles, place: S.place, problem: S.problem, votes: vc("sc" + S.n), pts: S.pts, done: S.done };
+  const Tn = H.tune; o.tune = { n: Tn.n, phase: Tn.phase, pack: Tn.pack, opts: Tn.phase === "listen" || Tn.phase === "reveal" ? Tn.opts : null, answered: Object.keys(Tn.ans || {}), need: tuneNeed().length };
+  if (Tn.phase === "reveal") Object.assign(o.tune, { song: TUNES[Tn.pack][Tn.si], ok: Tn.ok, res: Tn.res, spot: Tn.spot, spotQ: Tn.spotQ, spotDone: Tn.spotDone, picks: Tn.ans });
   const M = H.mvp; o.mvp = { phase: M.phase, votes: vc("mvp"), win: M.win };
   if (H.act === "end") { o.mis = H.mis.done; o.awards = awards(); o.bd = H.players.map(p => ({ id: p.id, b: breakdown(p.id) })) }
   return o;
@@ -178,12 +176,14 @@ function hostIn(m) {
   const p = P_(m.id); if (!p) return;
   if (m.t === "vote") { if (!openVote(m.k, m.id, m.c)) return; if (!H.votes[m.k]) H.votes[m.k] = {}; H.votes[m.k][m.id] = m.c; autoCheck(m.k); pushAll(); render(); return }
   if (m.t === "pass") { bombPass(m.id, m.to); return }
+  if (m.t === "tune") { const Tn = H.tune; if (Tn.phase !== "listen" || m.n !== Tn.n || Tn.ans[m.id] || ![0, 1, 2, 3].includes(+m.c)) return; Tn.ans[m.id] = { c: +m.c, ms: Math.max(0, Math.min(600000, +m.ms || 0)) }; pushAll(); render(); if (tuneNeed().every(id => Tn.ans[id])) setTimeout(() => { if (H.tune.phase === "listen" && H.tune.n === m.n) HA.tuneReveal() }, 800); return }
   if (m.t === "caught") { const Y = H.yn; if (H.act !== "yn" || Y.phase !== "live" || m.id === Y.seat) return; if (Y.claim && Date.now() - Y.claimAt < 5000) return; Y.claim = m.id; Y.claimAt = Date.now(); feed(`🚨 ${p.name}: CAUGHT!`); beep(1); buzz([60, 40, 60]); pushAll(true); render(); return }
   if (m.t === "bl") { const B = H.bl; if (B.phase !== "write" || m.n !== B.n) return; const a = String(m.a || "").trim().slice(0, 50); if (!a) return; B.subs[m.id] = a; pushAll(); render(); if (phoneIds().every(id => B.subs[id])) setTimeout(() => { if (H.bl.phase === "write" && H.bl.n === m.n) HA.blVote() }, 700); return }
   if (m.t === "mis") { if (H.mis.pend[m.id] || !P_(m.to) || m.to === m.id || mdone(m.id) >= 4) return; const at = Date.now(); const txt = String(m.txt || "").slice(0, 160); H.mis.pend[m.id] = { to: m.to, txt, at }; (H.mis.conf[m.to] = H.mis.conf[m.to] || []).push({ from: m.id, txt, at }); feed(`🕵️ ${p.name} → ${nm(m.to)}: waiting for confirmation`); sendPriv(m.to); pushAll(); render(); return }
   if (m.t === "miscancel") { misResolve(m.id, false, true); return }
   if (m.t === "misok") { const c = (H.mis.conf[m.id] || []).find(x => x.from === m.from && x.at === m.at); if (!c) return; misResolve(m.from, !!m.ok); return }
 }
+const tuneNeed = () => phoneIds().filter(id => !id.startsWith("host_")); // the host is the DJ: knows the song
 function misResolve(from, ok, cancel) {
   const pd = H.mis.pend[from]; if (!pd) return;
   H.mis.conf[pd.to] = (H.mis.conf[pd.to] || []).filter(x => !(x.from === from && x.at === pd.at));
@@ -223,6 +223,7 @@ const fmt = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ":
 function onTimerEnd() {
   const a = H.act;
   if (a === "yn" && H.yn.phase === "live") HA.ynSurvive();
+  else if (a === "tune" && H.tune.phase === "listen") HA.tuneReveal();
   else if (a === "bl" && H.bl.phase === "write") { if (Object.keys(H.bl.subs).length) HA.blVote() }
   else if (a === "bl" && H.bl.phase === "vote") HA.blReveal();
   else if (a === "gift" && H.gift.phase === "open") HA.giftRate();
@@ -288,6 +289,26 @@ const HA = {
   ynConfirm(id) { const Y = H.yn; const c = id || Y.claim; if (!c || !Y.seat) return; Y.catcher = c; Y.claim = null; Y.phase = "caught"; H.timer.left = tLeft(H.timer); H.timer.run = false; addPts(c, 2, "caught " + nm(Y.seat) + " 🙊"); if (!Y.done.includes(Y.seat)) Y.done.push(Y.seat); beep(2); pushAll(true); render() },
   ynReject() { H.yn.claim = null; pushAll(true); render() },
   ynSurvive() { const Y = H.yn; if (Y.phase !== "live" && Y.phase !== "ready") return; Y.phase = "survived"; H.timer.run = false; H.timer.left = 0; addPts(Y.seat, 3, "survived the hot seat 🙊"); if (!Y.done.includes(Y.seat)) Y.done.push(Y.seat); fanfareSoon(); pushAll(true); render() },
+  /* 🎵 name that tune */
+  tuneNew(pack) {
+    const T = H.tune; T.used = T.used || { x: [], p: [] }; T.used[pack] = T.used[pack] || []; const list = TUNES[pack];
+    let pool = list.map((x, k) => k).filter(k => !T.used[pack].includes(k)); if (!pool.length) { T.used[pack] = []; pool = list.map((x, k) => k) }
+    const si = pick(pool); T.used[pack].push(si);
+    const order = shuffle([si].concat(shuffle(list.map((x, k) => k).filter(k => k !== si)).slice(0, 3)));
+    T.opts = order.map(k => list[k][0]); T.ok = order.indexOf(si);
+    T.n++; T.pack = pack; T.si = si; T.phase = "ready"; T.ans = {}; T.res = null; T.spot = null; T.spotQ = null; T.spotDone = false; setT(0, false);
+    pushAll(true); render(); window.scrollTo(0, 0);
+  },
+  tunePlay() { const T = H.tune; if (T.phase !== "ready") return; T.phase = "listen"; setT(TUNE_DELAY + 30, true); pushAll(true); render() },
+  tuneReveal() {
+    const T = H.tune; if (T.phase !== "listen") return;
+    const right = Object.entries(T.ans).filter(([id, a]) => a.c === T.ok).sort((x, y) => x[1].ms - y[1].ms);
+    T.res = right.map(([id, a], k) => { const pts = k === 0 ? 3 : k === 1 ? 2 : 1; addPts(id, pts, k === 0 ? "fastest tune ⚡🎵" : "named the tune 🎵"); return { id, pts, ms: a.ms } });
+    const cand = H.players.filter(p => !p.id.startsWith("host_"));
+    const sp = right.length ? right[0][0] : (cand.length ? pick(cand).id : null); T.spot = sp; T.spotQ = pick(TUNE_SPOT[sp && P_(sp) ? P_(sp).level : "b"]); T.spotDone = false;
+    T.phase = "reveal"; H.timer.run = false; H.timer.left = 0; ding(); pushAll(true); render();
+  },
+  tuneSpot(ok) { const T = H.tune; if (T.spotDone || !T.spot) return; if (ok) addPts(T.spot, 1, "talked about the song 🎤"); T.spotDone = ok ? "ok" : "skip"; pushAll(true); render() },
   /* 🤥 fake or fact */
   blNew() {
     const B = H.bl; B.used = B.used || []; let k = BLUFF.findIndex((x, j) => !B.used.includes(j)); if (k < 0) { B.used = []; k = 0 }
@@ -377,7 +398,7 @@ function awards() {
   const by = a => { const t = {}; H.log.filter(x => x.a === a).forEach(x => { t[x.id] = (t[x.id] || 0) + x.d }); return t };
   const top = t => { const r = Object.entries(t).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]); return r.length ? r.filter(x => x[1] === r[0][1]).map(x => x[0]) : [] };
   const misC = {}; H.mis.done.forEach(x => { misC[x.by] = (misC[x.by] || 0) + 1 });
-  return [["💣", "Bomb Survivor", top(by("bomb"))], ["🙊", "Yes/No Master", top(by("yn"))], ["🤥", "Master Liar", top(by("bl"))], ["🎁", "Best Fake Smile", top(by("gift"))], ["🗣️", "Secret Word Ninja", top(by("chat"))], ["🎭", "Oscar Winner", top(by("scene"))], ["🕵️", "Secret Agent", top(misC)], ["😈", "Spanish Criminal", top(H.penN || {})]]
+  return [["💣", "Bomb Survivor", top(by("bomb"))], ["🎵", "Music Master", top(by("tune"))], ["🤥", "Master Liar", top(by("bl"))], ["🎁", "Best Fake Smile", top(by("gift"))], ["🗣️", "Secret Word Ninja", top(by("chat"))], ["🕵️", "Secret Agent", top(misC)], ["😈", "Spanish Criminal", top(H.penN || {})]]
     .filter(x => x[2].length && x[2].length <= 3).map(x => ({ e: x[0], n: x[1], w: x[2] }));
 }
 
@@ -395,13 +416,13 @@ ${H.ann ? `<div class="annb">📣 ${esc(H.ann)} <button class="chip" onclick="HA
 <div class="card hero"><div class="kicker" style="color:#fff">${a.at} · ${a.min} min · LIVE on ${H.players.length} phones</div><h2 style="font-size:34px">${a.e} ${esc(a.n)}</h2>
 ${SCORED.includes(a.id) ? `<div class="ptschip ${ap ? "ok" : "no"}">${ap ? `🏅 ${ap} points given here` : "⚠️ No points given here yet"}</div>` : ""}</div>
 <div class="say">“${esc(a.say)}”</div>
-${a.t || ["yn", "bl", "gift", "chat", "scene"].includes(a.id) ? timerBox(timerPresets(a.id), true) : ""}
+${a.t || ["yn", "bl", "gift", "chat", "scene"].includes(a.id) || (a.id === "tune" && H.tune.phase === "listen") ? timerBox(timerPresets(a.id), true) : ""}
 ${hostCtl(a.id)}
 <details class="card"><summary><b>Step by step</b> <span class="muted small">· ${esc(a.pts)}</span></summary><ol class="steps">${a.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol></details>
 ${pfCard(H.pf)}
 <div class="row"><button class="btn alt" onclick="HA.go(${i - 1})" ${i === 0 ? "disabled style='opacity:.4'" : ""}>← Back</button><button class="btn" onclick="HA.go(${i + 1})" ${i === AG.length - 1 ? "disabled style='opacity:.4'" : ""}>Next →</button></div>`;
 }
-function timerPresets(id) { return { join: [180, 300], yn: [30, 45, 60], bl: [60, 90], brk: [300, 600], gift: [30, 45, 60], chat: [120, 150, 180], scene: [60, 90], end: [60] }[id] }
+function timerPresets(id) { return { tune: [20, 30, 45], join: [180, 300], yn: [30, 45, 60], bl: [60, 90], brk: [300, 600], gift: [30, 45, 60], chat: [120, 150, 180], scene: [60, 90], end: [60] }[id] }
 function pfCard(pf) { if (!pf || !pf.length) return ""; return `<div class="card"><div class="kicker">Latest points</div>${pf.slice(0, 5).map(x => `<div class="pfr"><b class="${x.d > 0 ? "pos" : "neg"}">${x.d > 0 ? "+" : ""}${x.d}</b><span><b>${esc(x.n)}</b> · ${esc(x.w)}</span></div>`).join("")}</div>` }
 function playerPicker(fn, sel, filt, src) {
   const ps = (src || H.players).filter(filt || (() => true));
@@ -438,6 +459,18 @@ function hostCtl(id) {
       if (Y.phase === "caught") h += `<div class="annb" style="background:rgba(255,107,87,.2)">🙊 Caught by <b>${esc(nm(Y.catcher))}</b> · +2</div><button class="btn sky" onclick="HA.ynRandom()">Next person 🎲</button>`;
       if (Y.phase === "survived") h += `<div class="annb" style="background:rgba(75,227,160,.2)">🛡️ Survived! <b>${esc(nm(Y.seat))}</b> +3</div><button class="btn sky" onclick="HA.ynRandom()">Next person 🎲</button>`;
     }
+    return h + `</div>`;
+  }
+  if (id === "tune") {
+    const T = H.tune, song = T.n ? TUNES[T.pack][T.si] : null, q = song ? encodeURIComponent(song[0] + " " + song[1]) : "", need = tuneNeed();
+    let h = `<div class="card"><div class="kicker">${T.n ? "Next song" : "First song"}</div><div class="row"><button class="btn" onclick="HA.tuneNew('x')" ${T.phase === "listen" ? "disabled style='opacity:.4'" : ""}>🎄 Christmas</button><button class="btn sky" onclick="HA.tuneNew('p')" ${T.phase === "listen" ? "disabled style='opacity:.4'" : ""}>🎧 Pop</button></div></div>`;
+    if (!song) return h + `<p class="small muted">${TUNES.x.length} Christmas songs + ${TUNES.p.length} pop hits. Play 4–5 of each.</p>`;
+    h += `<div class="card"><div class="kicker">Song ${T.n} · ${TUNE_PACK[T.pack]} · 🔒 only you see this</div><div style="font-family:var(--fd);font-weight:800;font-size:26px;line-height:1.1">${esc(song[0])}</div><div class="muted">${esc(song[1])}</div>`;
+    if (T.phase === "ready" || T.phase === "listen") h += `<div class="row" style="margin-top:12px"><a class="btn coral" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener" onclick="HA.tunePlay()">▶ YouTube</a><a class="btn" style="background:#1DB954;color:#04150a" href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener" onclick="HA.tunePlay()">▶ Spotify</a></div><p class="small muted" style="margin:8px 0 0">Opens the song. Play it on the speaker and come back. Phones show the options after ${TUNE_DELAY} s.</p>`;
+    if (T.phase === "ready") h += `<div style="height:8px"></div><button class="btn sm alt" style="width:100%" onclick="HA.tunePlay()">🎶 It's already playing → start</button>`;
+    if (T.phase === "listen") h += `<div class="hr"></div>` + voteBar(need.filter(x => T.ans[x]).length, need.length).replace("voted", "answered") + `<p class="small muted">${H.players.filter(p => need.includes(p.id)).map(p => `${T.ans[p.id] ? (T.ans[p.id].c === T.ok ? "✅" : "❌") : "🎧"} ${esc(p.name)}`).join(" · ")}</p><button class="btn coral" onclick="HA.tuneReveal()">Reveal now</button><p class="small muted center">Reveals by itself when everybody has answered.</p>`;
+    if (T.phase === "reveal") h += `<div class="hr"></div>${tuneRes(T.res)}${tuneSpotHtml(T, true)}`;
+    if (T.phase === "ready" || T.phase === "listen") h += `<div style="height:8px"></div><button class="btn sm alt" style="width:100%" onclick="HA.tuneNew('${T.pack}')">↻ Can't find it? Other song</button>`;
     return h + `</div>`;
   }
   if (id === "bl") {
@@ -496,6 +529,13 @@ function bombPass(id, to, force) {
   const B = H.bomb; if (B.phase !== "live" || B.holder !== id || to === id || !P_(to)) return;
   if (!force && to === B.from && H.players.length > 2) return;
   B.from = id; B.holder = to; B.passes = (B.passes || 0) + 1; pushAll(true); render();
+}
+function tuneRes(res) { return (res || []).length ? res.map((r, k) => `<div class="pfr"><b class="pos">+${r.pts}</b><span><b>${esc(nm(r.id))}</b> · ${(r.ms / 1000).toFixed(1)} s${k === 0 ? " ⚡ fastest" : ""}</span></div>`).join("") : `<p class="muted">Nobody got it! 😱</p>` }
+function tuneSpotHtml(T, host) {
+  if (!T.spot) return "";
+  const me = L.me && T.spot === L.me.id && L.role !== "host";
+  return `<div class="card" style="border-color:var(--pink);margin-bottom:0"><div class="kicker">🎤 Spotlight · ${esc(nm(T.spot))}${me ? " (YOU!)" : ""}</div><div class="spq">${esc(T.spotQ)}</div>
+${host ? (T.spotDone ? `<p style="margin:10px 0 0;font-weight:700">${T.spotDone === "ok" ? "✅ +1 " + esc(nm(T.spot)) : "Skipped"}</p>` : `<div class="row" style="margin-top:12px"><button class="btn sm alt" onclick="HA.tuneSpot(false)">Skip</button><button class="btn sm" onclick="HA.tuneSpot(true)">✅ Answered +1</button></div>`) : T.spotDone === "ok" ? `<p style="margin:10px 0 0;font-weight:700">✅ +1</p>` : me ? `<p style="margin:10px 0 0;font-weight:700">Answer out loud, in English! 🗣️</p>` : ""}</div>`;
 }
 function chatRes(res) { return (res || []).map(r => `<div class="phr">${r.ok ? "✅" : "🥷"} <b>${esc(nm(r.g))}</b> ${r.ok ? "caught" : "missed"} ${esc(nm(r.t))}'s word: <b>“${esc(r.w)}”</b><small>${r.ok ? esc(nm(r.g)) + " +2" : esc(nm(r.t)) + " +1 (sneaky!)" + (r.guess ? " · guessed “" + esc(r.guess) + "”" : " · no guess")}</small></div>`).join("") }
 function sceneCard(S, host) { return `<div class="scene"><div><small>📍 Place</small><b>${esc(S.place)}</b></div><div><small>⚠️ Problem</small><b>${esc(S.problem)}</b></div>${S.actors.map(id => `<div><small>🎭 ${esc(nm(id))}</small><b>${esc(S.roles[id])}</b>${host && H.scene.lines ? `<small style="margin-top:4px">secret line: “${esc(H.scene.lines[id])}”</small>` : ""}</div>`).join("")}</div>` }
@@ -617,6 +657,7 @@ function pNow(g, me) {
   if (a === "join") return actHead("join", "You're in! Check your 🕵️ <b>Mission</b> tab — secretly!") + `<div class="card"><div class="kicker">In the room · ${g.players.length}</div>${g.players.map(p => `<div class="mvp"><span style="flex:1;font-weight:600">${esc(p.name)}${p.id === L.me.id ? " (you)" : ""}</span>${lvTag(p.level)}</div>`).join("")}</div>${phraseCard(lvl())}`;
   if (a === "bomb") return pBomb(g);
   if (a === "yn") return pYn(g);
+  if (a === "tune") return pTune(g);
   if (a === "bl") return pBl(g);
   if (a === "brk") return actHead("brk", "Eat, drink… and complete your secret mission! 🕵️") + timerBox() + `<button class="btn" onclick="PT('mis')">🕵️ Open my mission</button><div style="height:10px"></div><div class="card"><div class="kicker">Try saying</div>${(lvl() === "b" ? ["Can I have some…, please?", "This is delicious!", "What is this called in English?"] : lvl() === "i" ? ["Could you pass me the…?", "Have you tried the…? It's amazing.", "Who made this?"] : ["I could eat this every day.", "What's the secret ingredient?", "Describe this snack like a food critic!"]).map(x => `<div class="phr">${esc(x)}</div>`).join("")}</div>`;
   if (a === "gift") return pGift(g);
@@ -657,6 +698,33 @@ function pBomb(g) {
   return h + `<div class="card center"><div class="bombe">💣</div><div class="kicker">The bomb is with</div><div class="big" style="font-size:40px;color:var(--coral)">${esc(nm(B.holder))}</div><div class="phr" style="margin-top:12px">${esc(cat)}</div><p class="muted">Listen! Repeated word or silence? Shout it! 📢</p></div>`;
 }
 window.bPass = to => { up({ t: "pass", to }); buzz(30) };
+/* 🎵 */
+const EQ = `<div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>`;
+function tuneLeft(T) { const k = "t" + T.n; P.tuneSeen = P.tuneSeen || {}; if (!P.tuneSeen[k]) P.tuneSeen[k] = Date.now(); return TUNE_DELAY - (Date.now() - P.tuneSeen[k]) / 1000 }
+function pTune(g) {
+  const T = g.tune; let h = actHead("tune", T.n ? `${TUNE_PACK[T.pack]} · song ${T.n}` : "Listen and choose the song. Fastest wins!");
+  if (L.role === "host") return h + `<div class="card center"><div style="font-size:64px">🎧</div><h3>You're the DJ!</h3><p class="muted">You know the songs, so you don't play this one. Run it from the Run tab.</p></div>`;
+  if (!T.n || T.phase === "idle") return h + `<div class="card center"><div style="font-size:72px">🎵</div><p class="muted">Get ready… the music is coming!</p></div>${tuneHow()}`;
+  if (T.phase === "ready") return h + `<div class="card center">${EQ}<h3>Get ready 🎧</h3><p class="muted">The host is putting the song on…</p></div>${tuneHow()}`;
+  if (T.phase === "listen") {
+    const mine = L.tune && L.tune.n === T.n ? L.tune : null;
+    if (mine) return h + `<div class="card center">${EQ}<div style="font-size:48px">🔒</div><h3>Locked in: ${"ABCD"[mine.c]}</h3><p class="muted">${(mine.ms / 1000).toFixed(1)} s · ${T.answered.length}/${T.need} answered</p></div>`;
+    const left = Math.ceil(tuneLeft(T));
+    if (left > 0) return h + `<div class="tunewait">${EQ}<div class="big" style="font-size:96px">${left}</div><div style="font-weight:700;font-size:20px">Listen… 👂</div><div class="small" style="opacity:.85">The options appear in ${left} s</div></div>`;
+    return h + `<p class="center" style="font-weight:800;font-size:20px;margin:4px 0 10px">Which song is it? ⚡</p><div class="tuneopts">${T.opts.map((o, i) => `<button class="tuneopt c${i}" onclick="tunePick(${i})"><b>${"ABCD"[i]}</b><span>${esc(o)}</span></button>`).join("")}</div>`;
+  }
+  const r = (T.res || []).find(x => x.id === L.me.id), my = T.picks && T.picks[L.me.id];
+  return h + `<div class="giftbox"><div class="kicker">The song was</div><div class="cat" style="color:#14111f">${esc(T.song[0])}</div><div style="font-weight:700">${esc(T.song[1])}</div></div>
+<p class="center" style="font-weight:800;font-size:22px;margin:6px 0 12px">${r ? `✅ Correct! +${r.pts}${r.pts === 3 ? " ⚡ fastest!" : ""}` : my ? `❌ You chose “${esc(T.opts[my.c])}”` : "😴 No answer"}</p>
+<div class="card"><div class="kicker">Points</div>${tuneRes(T.res)}</div>${tuneSpotHtml(T, false)}`;
+}
+function tuneHow() { return `<div class="card"><div class="kicker">How to win</div><div class="phr">⚡ Fastest correct answer: +3</div><div class="phr">🥈 Second: +2 · Everybody else correct: +1</div><div class="phr">🎤 Then talk about the song: +1</div></div>` }
+window.tunePick = c => { const T = P.pub && P.pub.tune; if (!T || T.phase !== "listen" || (L.tune && L.tune.n === T.n)) return; const ms = Math.max(0, Date.now() - (P.tuneSeen["t" + T.n] + TUNE_DELAY * 1000)); L.tune = { n: T.n, c, ms }; save(); up({ t: "tune", n: T.n, c, ms }); buzz(40); render() };
+/* countdown refresh + resend answers until the host has them (the host may be in YouTube/Spotify) */
+setInterval(() => { const g = P.pub; if (L.role === "host" || !g || g.act !== "tune" || g.tune.phase !== "listen") return; const T = g.tune;
+  if (L.role === "player" && L.tune && L.tune.n === T.n) return;
+  const left = tuneLeft(T); if (left > -1 && !(document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName))) render() }, 500);
+setInterval(() => { const g = P.pub; if (L.role === "player" && g && g.act === "tune" && g.tune.phase === "listen" && L.tune && L.tune.n === g.tune.n && !g.tune.answered.includes(L.me.id)) up({ t: "tune", n: g.tune.n, c: L.tune.c, ms: L.tune.ms }) }, 2500);
 /* 🙊 */
 function pYn(g) {
   const Y = g.yn; let h = actHead("yn", "Don't say YES or NO!");
@@ -768,6 +836,13 @@ function tvStage(g) {
   if (a === "bomb") { const B = g.bomb; if (B.phase === "boom") return `<div class="tvc"><div style="font-size:200px;line-height:1">💥</div><div class="tvbig" style="color:var(--coral)">${esc(nm(B.boomId))}</div><p class="tvsub">exploded! Everybody else +1</p>${g.pen && g.pen.why && g.pen.id === B.boomId ? `<div class="tvq" style="background:linear-gradient(140deg,var(--pink),var(--sun))">😈 ${esc(g.pen.txt)}</div>` : ""}</div>`;
     if (B.phase === "live") { const hp = g.players.find(p => p.id === B.holder); return `<div class="tvc"><div class="bombe" style="font-size:200px">💣</div><div class="tvbig">${esc(nm(B.holder))}</div><div class="tvq">${esc(BOMB[B.cat][["b", "i", "a"].indexOf(hp ? hp.level : "b")])}</div><p class="tvsub">${B.passes} passes · no repeated words!</p></div>` }
     return `<div class="tvc"><div style="font-size:200px">💣</div><div class="tvbig">Pass the Bomb</div><p class="tvsub">Say a word for the category, then pass it!</p></div>` }
+  if (a === "tune") { const T = g.tune;
+    if (!T.n || T.phase === "idle") return `<div class="tvc"><div style="font-size:180px">🎵</div><div class="tvbig">Name That Tune</div><p class="tvsub">Listen… and choose the song on your phone. Fastest wins!</p></div>`;
+    if (T.phase === "ready") return `<div class="tvc">${EQ.replace('class="eq"', 'class="eq big"')}<div class="tvbig">Song ${T.n}</div><p class="tvsub">${TUNE_PACK[T.pack]} · get ready 🎧</p></div>`;
+    if (T.phase === "listen") { const left = Math.ceil(tuneLeft(T));
+      if (left > 0) return `<div class="tvc">${EQ.replace('class="eq"', 'class="eq big"')}<div class="tvbig" style="font-size:180px">${left}</div><p class="tvsub">Listen… 👂</p></div>`;
+      return `<div class="tvcol"><div class="tvbig">Which song is it? ⚡</div><div class="tvopts">${T.opts.map((o, i) => `<div class="tc${i}"><b>${"ABCD"[i]}</b>${esc(o)}</div>`).join("")}</div><p class="tvsub">${T.answered.length}/${T.need} answered</p></div>` }
+    return `<div class="tvcol"><div class="tvprompt" style="text-align:center">🎵 ${esc(T.song[0])}<div style="font-size:.55em;opacity:.8;margin-top:6px">${esc(T.song[1])}</div></div><div class="tvres" style="width:100%">${tuneRes(T.res)}</div><div style="width:100%">${tuneSpotHtml(T, false)}</div></div>` }
   if (a === "yn") { const Y = g.yn; if (!Y.seat) return `<div class="tvc"><div style="font-size:180px">🙊</div><div class="tvbig">Don't say YES or NO!</div></div>`;
     return `<div class="tvc"><div class="kicker" style="font-size:26px">🔥 Hot seat</div><div class="tvbig" style="color:var(--lime)">${esc(nm(Y.seat))}</div>${Y.phase === "caught" ? `<div class="tvq" style="background:var(--coral);color:#fff">🙊 CAUGHT by ${esc(nm(Y.catcher))}!</div>` : Y.phase === "survived" ? `<div class="tvq" style="background:var(--b)">🛡️ SURVIVED! +3</div>` : `<div class="tvq">Don't say YES or NO! 🙊</div>`}${Y.claim && Y.phase === "live" ? `<p class="tvsub">🚨 ${esc(nm(Y.claim))} says caught…</p>` : ""}</div>` }
   if (a === "bl") { const B = g.bl; if (!B.n) return `<div class="tvc"><div style="font-size:180px">🤥</div><div class="tvbig">Fake or Fact?</div></div>`;
@@ -826,6 +901,7 @@ function render() {
   a.innerHTML = L.role === "host" ? hostApp() : L.role === "tv" ? tvApp() : playerApp();
 }
 window.render = render; window.save = save; window.P = P; window.up = up;
+window.__dev = { drop() { try { cli && cli.end(true) } catch (e) {} cli = null; setOnline(false) }, connect, awards }; // test hooks
 Object.defineProperty(window, "L", { get: () => L, set: v => { L = v } });
 Object.defineProperty(window, "H", { get: () => H });
 /* ?room=XXXX&tv=1 opens the TV screen directly */
