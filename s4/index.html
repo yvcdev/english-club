@@ -229,6 +229,18 @@ input.code{text-transform:uppercase;letter-spacing:.25em;font-weight:800;font-si
 .tuneopt b{flex:none;width:40px;height:40px;border-radius:12px;background:rgba(0,0,0,.18);display:grid;place-items:center;font-family:var(--fd);font-size:20px}
 .c0,.tc0{background:var(--coral)!important}.c1,.tc1{background:var(--sky)!important}.c2,.tc2{background:var(--sun)!important}.c3,.tc3{background:var(--lime)!important}
 .tvopts>div.tc0,.tvopts>div.tc1,.tvopts>div.tc2,.tvopts>div.tc3{color:#14111f}
+/* emoji · spell · stop */
+.emobig{font-size:56px;line-height:1.2;letter-spacing:.06em}
+.emobox{text-align:center;font-size:clamp(56px,17vw,84px);line-height:1.15;letter-spacing:.08em;padding:20px 10px;border-radius:26px;background:var(--card);border:1px solid var(--line);margin:0 0 12px}
+.emobox.xl{font-size:150px;width:100%;margin-bottom:18px}
+.stopL{flex:none;width:84px;height:84px;border-radius:22px;display:grid;place-items:center;font-family:var(--fd);font-weight:800;font-size:58px;background:linear-gradient(140deg,var(--sun),var(--coral));color:#14111f}
+.stopL.xl{width:240px;height:240px;font-size:170px;border-radius:50px;margin:0 auto}
+.stopcat{margin-bottom:12px}.stopcat>small{display:block;font-weight:800;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;font-size:12px;margin-bottom:6px}
+.stopw{display:inline-flex;flex-direction:column;align-items:flex-start;margin:0 6px 6px 0;padding:8px 12px;border-radius:14px;background:var(--card2);text-align:left;color:var(--ink)}
+.stopw b{font-size:17px}.stopw i{font-style:normal;font-size:12px;opacity:.75}
+.stopw.u{background:rgba(212,255,63,.92);color:#14111f}.stopw.d{background:rgba(111,211,255,.9);color:#14111f}.stopw.z{opacity:.5}.stopw.rej{background:rgba(255,107,87,.25);text-decoration:line-through;color:var(--ink)}
+.stopw:disabled{opacity:1}.stopw.z:disabled{opacity:.5}
+.tvstop{width:100%;margin-top:14px}.tvstop .stopw b{font-size:24px}.tvstop .stopw i{font-size:15px}
 /* ---------- TV ---------- */
 .tvcol{display:flex;flex-direction:column;align-items:center;width:100%}
 .tvqr{display:flex;align-items:center;gap:10px;padding:6px 12px 6px 6px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
@@ -273,7 +285,7 @@ body.tvmode .pod .pn{font-size:30px}.body.tvmode .pod .pb b{font-size:40px}
 <div class="modal" id="modal" onclick="if(event.target===this)mClose()"><div class="sheet" id="sheet"></div></div>
 <script src="mqtt.min.js"></script>
 <script src="qrcode.js"></script>
-<script src="content.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="content.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

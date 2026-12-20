@@ -3,7 +3,7 @@
 Host-driven party apps for the English conversation club. The host's phone controls every player's phone in real time. Each session is its own build:
 
 - **Session 3** (café): https://yvcdev.github.io/english-club/
-- **Session 4** (Christmas at home): https://yvcdev.github.io/english-club/s4/ - Pass the Bomb, Name That Tune, Fake or Fact, Worst Gift Ever, Speed Chat, secret missions all night, TV screen mode, automatic points in every activity and a final podium.
+- **Session 4** (Christmas at home): https://yvcdev.github.io/english-club/s4/ - Pass the Bomb, Name That Tune, Fake or Fact, Emoji Movies, Listen & Spell, Stop!, Worst Gift Ever, Speed Chat, secret missions all night, TV screen mode, automatic points in every activity and a final podium.
 
 How it works:
 

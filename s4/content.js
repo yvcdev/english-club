@@ -125,3 +125,29 @@ const TUNE_SPOT = {
   i: ["What do you think the song is about?", "Describe the singer's voice with 3 adjectives.", "Where were you the first time you heard this song?", "Would you play this song at a party? Why or why not?", "What English words did you understand? Tell us 5."],
   a: ["Tell us the story of the song in your own words.", "Is this song overrated or underrated? Defend your answer.", "What memory does this song bring back?", "If this song were a movie scene, what would happen in it?", "Why do you think this song became so popular?"]
 };
+
+/* 😀 Emoji Movies (same 4-option speed engine) */
+const EMOJI = [
+  ["🏠👦😱🎄", "Home Alone"], ["🧝‍♂️🗽🎄", "Elf"], ["❄️👸⛄", "Frozen"], ["🦁👑", "The Lion King"], ["🚢🧊💔", "Titanic"], ["🦖🏝️", "Jurassic Park"],
+  ["🧙‍♂️⚡👓", "Harry Potter"], ["🐠🔍", "Finding Nemo"], ["🍫🏭🎩", "Charlie and the Chocolate Factory"], ["🧸🤠🚀", "Toy Story"], ["💍🌋🧝", "The Lord of the Rings"],
+  ["👽📞🏠", "E.T."], ["🐭👨‍🍳🇫🇷", "Ratatouille"], ["🎅🚂❄️", "The Polar Express"], ["🏠🎈👴", "Up"], ["🦈🏖️", "Jaws"], ["🕰️🚗⚡", "Back to the Future"],
+  ["🐼🥋", "Kung Fu Panda"], ["💀🎸🇲🇽", "Coco"], ["🟢👹🏰", "Shrek"], ["👻👴💰🎄", "A Christmas Carol"], ["🕷️🧑", "Spider-Man"], ["🦇🌃", "Batman"], ["🐝🎬", "Bee Movie"],
+  ["👩‍🦰🧜‍♀️🌊", "The Little Mermaid"], ["🐉🧑‍🦱🐲", "How to Train Your Dragon"], ["🤖🌱🚀", "WALL-E"], ["😡😢😀😱🤢", "Inside Out"]
+];
+const EMO_SPOT = {
+  b: ["Did you see this movie? Say: Yes, I saw it… / No, I didn't…", "Who is your favorite character in this movie?", "Is this movie funny, sad or scary?", "Who do you want to watch this movie with?"],
+  i: ["Tell us the story of the movie in 2 sentences.", "What's the best part of this movie?", "Would you watch it again? Why?", "Which character are you most similar to?"],
+  a: ["Would you recommend this movie? Convince us in 30 seconds.", "Is this movie overrated or underrated? Why?", "If you could change the ending, what would happen?", "Describe the movie without saying any names."]
+};
+
+/* 🔊 Listen & Spell: the host's speaker says the word, everybody types it */
+const SPELL = {
+  b: [["snow", "The snow is white."], ["gift", "This gift is for you."], ["tree", "The tree has lights."], ["happy", "I am very happy today."], ["candle", "Light the candle, please."], ["family", "I love my family."], ["winter", "Winter is cold."], ["cookie", "Do you want a cookie?"], ["star", "Look at that star."], ["music", "I like this music."], ["house", "My house is small."], ["green", "The tree is green."]],
+  i: [["reindeer", "Santa has nine reindeer."], ["chimney", "Santa comes down the chimney."], ["ornament", "Put the ornament on the tree."], ["holiday", "I'm on holiday next week."], ["delicious", "This buñuelo is delicious."], ["celebrate", "We celebrate with our family."], ["neighbor", "My neighbor is very noisy."], ["beautiful", "The lights are beautiful."], ["January", "My birthday is in January."], ["sweater", "I love my Christmas sweater."], ["chocolate", "Hot chocolate, please."], ["Wednesday", "See you on Wednesday."]],
+  a: [["mistletoe", "They kissed under the mistletoe."], ["necessary", "Is it really necessary?"], ["embarrassed", "I was so embarrassed."], ["definitely", "I will definitely come."], ["restaurant", "Let's go to a restaurant."], ["February", "February is a short month."], ["pronunciation", "Your pronunciation is great."], ["occasionally", "I occasionally drink coffee."], ["beginning", "This is just the beginning."], ["separate", "Keep them separate."], ["receive", "Did you receive my gift?"], ["rhythm", "This song has a great rhythm."]]
+};
+const SPELL_LV = { b: "😊 Easy", i: "🤔 Medium", a: "🔥 Hard" };
+
+/* ✋ Stop! (Basta) in English */
+const STOP_CATS = ["Name", "Animal", "Food or drink", "Country or city", "Thing at home"];
+const STOP_LETTERS = "ABCDEFGHILMNOPRSTW".split("");
